@@ -1,18 +1,40 @@
 package lab1;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Hero hero = new Hero("Arthur", new WalkStrategy());
+        Scanner scanner = new Scanner(System.in);
 
-        hero.move("village", "forest");
+        System.out.print("name: ");
+        String name = scanner.nextLine();
 
-        hero.setStrategy(new HorseStrategy());
-        hero.move("forest", "castle");
+        Hero hero = new Hero(name, new WalkStrategy());
 
-        hero.setStrategy(new FlyStrategy());
-        hero.move("castle", "mountain");
+        while (true) {
+            System.out.print("(walk/horse/fly/exit): ");
+            String choice = scanner.nextLine().trim().toLowerCase();
 
-        hero.setStrategy(new WalkStrategy());
-        hero.move("mountain", "village");
+            if (choice.equals("exit")) break;
+
+            switch (choice) {
+                case "walk" -> hero.setStrategy(new WalkStrategy());
+                case "horse" -> hero.setStrategy(new HorseStrategy());
+                case "fly" -> hero.setStrategy(new FlyStrategy());
+                default -> {
+                    System.out.println("???: " + choice);
+                    continue;
+                }
+            }
+
+            System.out.print("from: ");
+            String from = scanner.nextLine();
+            System.out.print("to: ");
+            String to = scanner.nextLine();
+
+            hero.move(from, to);
+        }
+
+        scanner.close();
     }
 }

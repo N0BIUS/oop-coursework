@@ -24,10 +24,34 @@ public class Invoker {
     }
 
     private static Object defaultValue(Class<?> t) {
-        if (t == int.class) return 1;
-        if (t == double.class) return 1.5;
-        if (t == boolean.class) return true;
-        if (t == String.class) return "x";
-        return null; // сюда не попадём, если в Target только эти типы
+    if (t == int.class || t == Integer.class) return 0;
+    if (t == long.class || t == Long.class) return 0L;
+    if (t == double.class || t == Double.class) return 0.0;
+    if (t == float.class || t == Float.class) return 0.0f;
+    if (t == boolean.class || t == Boolean.class) return false;
+    if (t == char.class || t == Character.class) return '\0';
+    if (t == byte.class || t == Byte.class) return (byte) 0;
+    if (t == short.class || t == Short.class) return (short) 0;
+    if (t == String.class) return "";
+
+    try {
+        return t.getDeclaredConstructor().newInstance();
+    } catch (NoSuchMethodException ignored) {
+    } catch (Exception e) {
+        throw new IllegalStateException("Cannot create value for type " + t.getName(), e);
     }
+
+    try {
+        java.lang.reflect.Constructor<?> ctor = t.getDeclaredConstructors()[0];
+        ctor.setAccessible(true);
+        Class<?>[] paramTypes = ctor.getParameterTypes();
+        Object[] args = new Object[paramTypes.length];
+        for (int i = 0; i < paramTypes.length; i++) {
+            args[i] = defaultValue(paramTypes[i]);
+        }
+        return ctor.newInstance(args);
+    } catch (Exception e) {
+        throw new IllegalStateException("Cannot create value for type " + t.getName(), e);
+    }
+}
 }
