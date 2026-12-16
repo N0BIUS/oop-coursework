@@ -1,0 +1,5 @@
+computer | компьютер
+computer science | информатика
+mouse | мышь
+mouse pad | коврик для мыши
+keyboard | клавиатура

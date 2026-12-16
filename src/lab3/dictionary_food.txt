@@ -1,0 +1,5 @@
+apple | яблоко
+apple pie | яблочный пирог
+bread | хлеб
+bread crumbs | панировочные сухари
+milk | молоко
